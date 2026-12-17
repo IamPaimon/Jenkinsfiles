@@ -1,0 +1,26 @@
+pipeline {
+    agent any 
+    stages {
+        stage('PULL') { 
+            steps {
+                git branch: 'main', url: 'https://github.com/IamPaimon/test-1.git'
+                echo "Pulling the code from the repository"
+            }
+        }
+        stage('BUILD') { 
+            steps {
+                echo "Building the code"
+            }
+        }
+        stage('Test') { 
+            steps {
+                echo "Testing the code"
+            }
+        }
+        stage('Deploy') { 
+            steps {
+                echo "Deploying the code"
+            }
+        }
+    }
+}
